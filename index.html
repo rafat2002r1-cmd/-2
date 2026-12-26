@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>نظام حضور وانصراف الموظفين</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">شركة الموظفين</div>
+            <div class="user-info" id="userInfo">
+                <div class="avatar">👤</div>
+                <div class="user-details">
+                    <div class="name" id="employeeName">غير مسجل الدخول</div>
+                    <div class="code" id="employeeCode">الكود: --</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="app.logout()">تسجيل الخروج</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="hero">
+                <h1>تسجيل الحضور والانصراف</h1>
+                <p class="subtitle">استخدم بصمة الأصبع لتسجيل دخولك صباحاً وخروجك مساءً</p>
+            </section>
+
+            <div class="status-card card">
+                <div class="status-badge" id="statusBadge">غير متحقق</div>
+                <div class="status-text" id="statusText">الرجاء التحقق من البصمة للبدء</div>
+                <div class="last-action" id="lastAction"></div>
+            </div>
+
+            <div class="actions-grid">
+                <button class="btn btn-primary btn-large" id="btnCheckIn" onclick="app.checkIn()">
+                    <span class="icon">☀️</span>
+                    <span class="label">تسجيل الحضور (الدخول)</span>
+                </button>
+                <button class="btn btn-danger btn-large" id="btnCheckOut" onclick="app.checkOut()">
+                    <span class="icon">🌙</span>
+                    <span class="label">تسجيل الانصراف (الخروج)</span>
+                </button>
+            </div>
+
+            <div class="fingerprint-section card">
+                <div class="fingerprint-header">
+                    <div class="fingerprint-icon">👆</div>
+                    <div>
+                        <div class="fingerprint-title">التحقق من بصمة الأصبع</div>
+                        <div class="fingerprint-subtitle" id="fingerprintSubtitle">أول مرة؟ اطلب رمز التسجيل من المسؤول</div>
+                    </div>
+                </div>
+                <div class="fingerprint-controls">
+                    <button class="btn btn-primary" onclick="app.login()">✅ الدخول بالبصمة</button>
+                    <button class="btn btn-outline" onclick="app.register()">🔐 إضافة بصمة جديدة</button>
+                </div>
+                <div class="fingerprint-note">تبقى بصمتك داخل جهازك ولا ترسل إلى الموقع.</div>
+            </div>
+
+            <div class="history-card card">
+                <h2>سجل حضورك الأخير</h2>
+                <div class="table-wrapper" id="historyTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>وقت الدخول</th>
+                                <th>وقت الخروج</th>
+                                <th>ساعات العمل</th>
+                                <th>طريقة الدخول</th>
+                                <th>طريقة الخروج</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr><td colspan="6" class="text-muted">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            نظام حضور وانصراف الموظفين - إدارة الموارد البشرية
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.2.2/dist/bundle/index.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
